@@ -197,7 +197,7 @@ inc/frontend.js
 
 BotBlocker writes protection files into the uploads runtime folders. Depending on web-server configuration, static assets under `wp-content/uploads/botblocker/addons/` may be blocked by `.htaccess` or `web.config`.
 
-Before claiming a frontend or admin asset works, test that its `BotBlockerAddons::fileUrl()` URL returns HTTP 200 in the target environment. If the server blocks it, use inline CSS/JS where practical or fix BotBlocker core asset delivery to expose safe declared add-on assets.
+Existing `.svg` files come back as inline `data:image/svg+xml;base64,` URIs and need no HTTP request. For every other asset, test that its `BotBlockerAddons::fileUrl()` URL returns HTTP 200 in the target environment. If the server blocks it, use inline CSS/JS where practical or fix BotBlocker core asset delivery to expose safe declared add-on assets.
 
 ## Third-party v2 package essentials
 

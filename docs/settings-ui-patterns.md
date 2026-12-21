@@ -27,7 +27,7 @@ $icon_url = function_exists( 'vendor_addon_asset_url' ) ? vendor_addon_asset_url
         <div class="bbcs-info-inner">
             <?php if ( '' !== $icon_url ) : ?>
                 <?php // phpcs:ignore PluginCheck.CodeAnalysis.ImageFunctions.NonEnqueuedImage ?>
-                <img src="<?php echo esc_url( $icon_url ); ?>" alt="" class="img-fluid bbcs-info-image mb-3">
+                <img src="<?php echo esc_attr( $icon_url ); ?>" alt="" class="img-fluid bbcs-info-image mb-3">
             <?php else : ?>
                 <i class="fa-solid fa-puzzle-piece fa-3x bbcs_color_green mb-3" aria-hidden="true"></i>
             <?php endif; ?>

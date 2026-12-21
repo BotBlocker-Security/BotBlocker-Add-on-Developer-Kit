@@ -669,7 +669,9 @@ Use unique handles. Enqueue only on screens or requests that need the asset. Pas
 
 The helper accepts any safe package-relative path that exists in the runtime add-on folder, such as `assets/admin.js`, `assets/frontend.js`, or `inc/frontend.js`.
 
-Uploaded add-ons run behind the protected uploads deny rules, so `fileUrl()` returns a public `admin-ajax.php?action=bbcs_addon_asset` URL. The endpoint validates the add-on slug, keeps the resolved path inside the add-on folder and serves only static asset extensions (JS, CSS, images, fonts, source maps). Declared icon, JS, CSS and image URLs therefore work without weakening PHP execution protection.
+Uploaded add-ons run behind the protected uploads deny rules, so `fileUrl()` returns an inline `data:image/svg+xml;base64,` URI for an existing `.svg` file and a public `admin-ajax.php?action=bbcs_addon_asset` URL for every other asset. The endpoint validates the add-on slug, keeps the resolved path inside the add-on folder and serves only static asset extensions (JS, CSS, images, fonts, source maps). Declared icon, JS, CSS and image URLs therefore work without weakening PHP execution protection.
+
+Render SVG icon URLs with `esc_attr()` (or the component `image` context), not `esc_url()`: `esc_url()` strips the `data:` scheme and leaves an empty `src`. JS and CSS enqueues keep the endpoint URL and work with both escaping helpers.
 
 ## Validation
 
